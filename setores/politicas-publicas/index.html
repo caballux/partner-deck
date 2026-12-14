@@ -95,6 +95,9 @@ li::before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;b
 .floors b{font-weight:600;color:var(--mint)}
 .floors span{color:var(--mute);font-size:14px;line-height:1.4}
 .floors em{display:block;font-style:normal;color:var(--ink);font-size:16px;font-weight:500}
+.floors small{display:none;font-size:14px;color:var(--mute);margin-top:4px}
+.floors button.on small{display:block;animation:fl .3s ease}
+@keyframes fl{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 #labels{position:fixed;inset:0;pointer-events:none;z-index:2}
 #labels span{position:absolute;transform:translate(14px,-50%);font-size:13px;color:var(--ink);background:rgba(7,31,27,.75);border-left:2px solid var(--jungle);padding:2px 8px;white-space:nowrap;opacity:0;transition:opacity .3s}
 body.lab #labels span{opacity:1}
@@ -104,7 +107,7 @@ body.lab #labels span{opacity:1}
  <div class="col">
   <p class="tag">A SUSE em uma imagem</p>
   <h2>Uma base só, do datacenter à comunidade</h2>
-  <p class="lede">As soluções SUSE se encaixam como os andares de um prédio. O órgão pode começar por um andar e crescer no seu ritmo. Toque em um andar.</p>
+  <p class="lede">As soluções SUSE se encaixam como os andares de um prédio. O órgão pode começar por um andar e crescer no seu ritmo. Toque em um andar para ver o que ele faz.</p>
   <div class="floors" id="floors"></div>
  </div>
 </section>
@@ -128,6 +131,8 @@ body.lab #labels span{opacity:1}
 
 <!-- 5–10 casos -->
 <style>
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-8px 0 6px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:999px;background:rgba(7,31,27,.7);font-size:14px;color:var(--mint);transition:border-color .2s}
+.back:hover{border-color:var(--jungle)}
 .case .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,2.5vw,36px);margin-top:6px}
 .gain{margin:0;padding:16px 18px;background:var(--jungle);color:#062019;border-radius:6px;font-size:18px;font-weight:600;line-height:1.35}
 .gain small{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:#0C322C}
@@ -291,6 +296,7 @@ const anchor=document.getElementById('cases-anchor');
 anchor.insertAdjacentHTML('beforebegin',cases.map(c=>`
 <section class="slide case" data-f="${c.f}" data-x="${c.f==5?0:.55}" data-c="${c.f==5?'edge':'f'}">
  <div class="col w">
+  <button class="back" data-go="3">← Voltar aos desafios</button>
   <p class="tag">${c.tag}</p>
   <h2>${c.h}</h2>
   <div class="grid">
@@ -311,7 +317,7 @@ anchor.insertAdjacentHTML('beforebegin',cases.map(c=>`
  </div>
 </section>`).join(''));
 
-document.getElementById('floors').innerHTML=floors.map(x=>`<button data-fl="${x.f}"><b>${x.n}</b><span><em>${x.p}</em>${x.d}</span></button>`).join('');
+document.getElementById('floors').innerHTML=floors.map(x=>`<button data-fl="${x.f}"><b>${x.n}</b><span><em>${x.p}</em><small>${x.d}</small></span></button>`).join('');
 document.getElementById('quotes').innerHTML=cases.map((c,i)=>`<button data-go="${i+4}"><q>${c.q}</q><small>${c.tag.split(' · ')[1]}</small></button>`).join('');
 const rt=[["Standard",120,"2 h"],["Priority",60,"60 min"],["Bronze",60,"60 min"],["Silver",60,"60 min"],["Gold",30,"30 min"],["Platinum",15,"15 min"]];
 document.getElementById('rt').innerHTML=rt.map(r=>`<div class="${r[1]<=30?'hi':''}"><span>${r[0]}</span><i><b style="width:${r[1]/120*100}%"></b></i><em>${r[2]}</em></div>`).join('');
