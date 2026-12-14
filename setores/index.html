@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SUSE no setor público</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=SUSE:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--pine:#0C322C;--deep:#071f1b;--jungle:#30BA78;--mint:#90EBCD;--pers:#FE7C3F;--ink:#f3f7f5;--mute:#a7c4bb;--line:rgba(144,235,205,.22)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pine);color:var(--ink);font:17px/1.5 "SUSE",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1240px;margin:0 auto;padding:clamp(40px,8vw,96px) clamp(20px,5vw,40px) 28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--jungle);margin-bottom:32px}
+h1{font-size:clamp(40px,6vw,84px);line-height:1.02;font-weight:800;letter-spacing:-.02em;margin:0}
+header p{color:var(--mute);font-size:clamp(17px,1.5vw,20px);margin:0;max-width:44ch}
+@media(max-width:800px){header{grid-template-columns:minmax(0,1fr);gap:18px}}
+</style>
+<header>
+ <div>
+  <div class="logo"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><ellipse cx="17" cy="11" rx="16" ry="10" fill="none" stroke="#30BA78" stroke-width="2.4"/><circle cx="23" cy="8" r="3.2" fill="#30BA78"/></svg>SUSE · setor público</div>
+  <h1>Escolha a sua área</h1>
+ </div>
+ <p>Uma apresentação para cada área de governo, com os desafios do dia a dia, como a SUSE ajuda e quem já usa.</p>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,40px) 72px}
+.list{border-top:2px solid var(--jungle)}
+.list a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 48px;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
+.list a:hover{background:rgba(48,186,120,.1);padding-inline:14px}
+.list h2{margin:0;font-size:clamp(24px,2.6vw,36px);line-height:1.1;font-weight:700}
+.list p{margin:0;color:var(--mute);font-size:16px}
+.list span{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:20px;color:var(--jungle);transition:background .2s,color .2s}
+.list a:hover span{background:var(--jungle);color:#062019}
+@media(max-width:700px){.list a{grid-template-columns:minmax(0,1fr) 44px}.list p{grid-column:1}.list span{grid-row:1/3;grid-column:2}}
+footer{margin-top:40px;color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer b{color:var(--ink)}
+</style>
+<main>
+ <nav class="list" id="list" aria-label="Áreas de governo"></nav>
+ <footer><div><b>Lucas Araújo</b> · Account Executive, setor público · SUSE Software Solutions Brasil</div><div>Navegue pelas apresentações com as setas do teclado.</div></footer>
+</main>
+
+<script>
+{
+const areas=[
+ ["saude","Saúde","Hospitais, secretarias e redes de atenção: sistemas críticos no ar, dados de pacientes protegidos e IA com dados dentro de casa."],
+ ["fazenda","Fazenda e Economia","Reforma tributária, arrecadação estável nos picos e IA para fiscalização com sigilo fiscal."],
+ ["defesa","Defesa e Segurança Pública","Redes isoladas, edge em viaturas e bases, IA com dados sigilosos e segurança em padrão militar."],
+ ["legislativo","Poder Legislativo","Sessões e votações sempre no ar, transparência nos picos de acesso e IA legislativa."],
+ ["utilities","Saneamento e Energia","SAP sempre disponível, migração para SAP HANA, edge em estações e subestações."],
+ ["politicas-publicas","Políticas públicas e desenvolvimento","Meio ambiente, fomento e assistência social: monitoramento com IA, áreas remotas e benefícios sem fraude."]
+];
+document.getElementById('list').innerHTML=areas.map(a=>`<a href="${a[0]}/"><h2>${a[1]}</h2><p>${a[2]}</p><span aria-hidden="true">→</span></a>`).join('');
+}
+</script>
+</body>
+</html>

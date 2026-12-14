@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SUSE em políticas públicas e desenvolvimento</title>
+<meta name="claude:search" content="Apresentação em tela cheia para gestores de TI de órgãos de meio ambiente, desenvolvimento regional, fomento, assistência social e povos indígenas, navegável por setas, que mostra como o portfólio SUSE apoia monitoramento ambiental com dados e IA, atendimento em áreas remotas, cadastros e benefícios sem fraude, sistemas de fomento e saída do VMware. Um prédio 3D em Three.js representa as camadas da solução.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=SUSE:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--pine:#0C322C;--deep:#071f1b;--jungle:#30BA78;--mint:#90EBCD;--pers:#FE7C3F;--ink:#f3f7f5;--mute:#a7c4bb;--line:rgba(144,235,205,.22)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--pine);color:var(--ink);font:17px/1.5 "SUSE",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.05;color:var(--ink)}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;transition:opacity .6s}
+body.wide #gl{opacity:.13}
+.slide:not([data-w])::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(12,50,44,.94) 0%,rgba(12,50,44,.86) 42%,rgba(12,50,44,0) 66%)}
+#deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;padding:72px clamp(20px,5vw,80px) 88px;overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .5s,transform .5s,visibility 0s .5s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s,transform .5s}
+.col{max-width:min(620px,52vw)}
+.col.w{max-width:min(860px,60vw)}
+.full{max-width:1240px;margin:0 auto}
+.tag{color:var(--mint);font-size:15px;font-weight:500;margin-bottom:14px}
+h2{font-size:clamp(30px,3.6vw,50px);margin-bottom:18px}
+.lede{font-size:clamp(17px,1.4vw,20px);color:var(--mute);max-width:60ch}
+.lede b{color:var(--ink);font-weight:600}
+h3{font-size:15px;font-weight:600;color:var(--mint);margin:22px 0 8px}
+ul{margin:0;padding:0;list-style:none}
+li{padding:7px 0 7px 22px;position:relative;border-top:1px solid var(--line)}
+li::before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;background:var(--jungle);border-radius:50%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--jungle);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:14px}
+@media(max-width:1000px){.col,.col.w{max-width:none}.slide{background:rgba(12,50,44,.82)}}
+</style>
+
+<div id="bar"><i></i></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<main id="deck">
+
+<!-- 1 capa -->
+<style>
+.cover{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.cover h1{font-size:clamp(42px,6.2vw,92px);font-weight:800;letter-spacing:-.02em;max-width:11ch;margin-bottom:24px}
+.cover .lede{max-width:46ch}
+.cover .foot{margin-top:40px;display:flex;gap:28px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.cover .foot b{display:block;color:var(--ink);font-weight:600}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--jungle);margin-bottom:36px}
+</style>
+<section class="slide" data-f="-1" data-x=".7" data-c="hero">
+ <div class="col cover">
+  <div class="logo"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><ellipse cx="17" cy="11" rx="16" ry="10" fill="none" stroke="#30BA78" stroke-width="2.4"/><circle cx="23" cy="8" r="3.2" fill="#30BA78"/></svg>SUSE · Políticas públicas e desenvolvimento</div>
+  <h1>Política pública que chega a todo o território</h1>
+  <p class="lede">Plataforma aberta, segura e com suporte para órgãos de meio ambiente, desenvolvimento regional, fomento e assistência social, do datacenter à comunidade mais distante.</p>
+  <div class="foot"><div><b>Para quem</b>Gestores de TI de órgãos de meio ambiente, desenvolvimento regional, fomento e assistência social</div><div><b>Navegação</b>Setas ← → ou botões abaixo</div></div>
+ </div>
+</section>
+
+<!-- 2 contexto -->
+<style>
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.stats div{padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}
+.stats b{display:block;font-size:clamp(28px,3vw,44px);font-weight:700;color:var(--pers);line-height:1.1}
+.stats span{font-size:15px;color:var(--mute)}
+.src{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<section class="slide" data-f="5" data-x=".3" data-c="std">
+ <div class="col">
+  <p class="tag">O contexto</p>
+  <h2>Os desafios vão da imagem de satélite à aldeia sem internet</h2>
+  <p class="lede">Monitorar o território, pagar benefícios certos e atender quem está longe exigem muitos dados, sistemas confiáveis e tecnologia que funciona onde a conexão é ruim.</p>
+  <div class="stats"><div><b>Satélite</b><span>imagens e alertas ambientais exigem processamento pesado e IA</span></div><div><b>Remoto</b><span>comunidades, aldeias e unidades móveis com conexão instável ou nenhuma</span></div><div><b>Cadastros</b><span>sociais e de fomento guardam dados pessoais protegidos pela LGPD</span></div><div><b>Controle</b><span>órgãos de controle cobram rastreabilidade de cada pagamento e convênio</span></div></div>
+  <p class="src">Panorama dos desafios comuns a órgãos de meio ambiente, desenvolvimento regional, fomento e assistência social.</p>
+ </div>
+</section>
+
+<!-- 3 prédio -->
+<style>
+.floors{margin-top:22px;border-top:1px solid var(--line)}
+.floors button{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px;min-height:44px;border-radius:0;transition:background .2s}
+.floors button:hover,.floors button.on{background:rgba(48,186,120,.14)}
+.floors b{font-weight:600;color:var(--mint)}
+.floors span{color:var(--mute);font-size:14px;line-height:1.4}
+.floors em{display:block;font-style:normal;color:var(--ink);font-size:16px;font-weight:500}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:2}
+#labels span{position:absolute;transform:translate(14px,-50%);font-size:13px;color:var(--ink);background:rgba(7,31,27,.75);border-left:2px solid var(--jungle);padding:2px 8px;white-space:nowrap;opacity:0;transition:opacity .3s}
+body.lab #labels span{opacity:1}
+@media(max-width:1000px){#labels{display:none}}
+</style>
+<section class="slide" data-f="-1" data-x="1" data-c="std" id="predio">
+ <div class="col">
+  <p class="tag">A SUSE em uma imagem</p>
+  <h2>Uma base só, do datacenter à comunidade</h2>
+  <p class="lede">As soluções SUSE se encaixam como os andares de um prédio. O órgão pode começar por um andar e crescer no seu ritmo. Toque em um andar.</p>
+  <div class="floors" id="floors"></div>
+ </div>
+</section>
+
+<!-- 4 desafios -->
+<style>
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:26px}
+.quotes button{background:rgba(7,31,27,.7);border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px;text-align:left;min-height:44px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,transform .2s}
+.quotes button:hover{border-color:var(--jungle);transform:translateY(-2px)}
+.quotes q{font-size:clamp(18px,1.5vw,21px);font-weight:600;line-height:1.3;quotes:"“" "”"}
+.quotes small{font-size:14px;color:var(--mint)}
+</style>
+<section class="slide" data-f="-1" data-x=".5" data-c="hero" data-w="1">
+ <div class="full">
+  <p class="tag">Cinco desafios comuns em políticas públicas</p>
+  <h2>Algum destes soa familiar?</h2>
+  <p class="lede">Escolha um desafio para ver como a SUSE ajuda.</p>
+  <div class="quotes" id="quotes"></div>
+ </div>
+</section>
+
+<!-- 5–10 casos -->
+<style>
+.case .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,2.5vw,36px);margin-top:6px}
+.gain{margin:0;padding:16px 18px;background:var(--jungle);color:#062019;border-radius:6px;font-size:18px;font-weight:600;line-height:1.35}
+.gain small{display:block;font-size:13px;font-weight:500;margin-bottom:6px;color:#0C322C}
+.who{font-size:15px;color:var(--mute)}
+.proof{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap}
+.proof div{flex:1 1 120px}
+.proof b{display:block;font-size:34px;line-height:1.1;color:var(--pers);font-weight:700}
+.proof span{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.case .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="cases-anchor" hidden></div>
+
+<!-- 11 referências -->
+<style>
+.refs{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);margin-top:22px}
+.refs h3{font-size:16px;color:var(--mint);margin:0 0 6px}
+.refs article{padding:12px 0;border-top:1px solid var(--line)}
+.refs h4{margin:0 0 4px;font-size:20px;font-weight:600}
+.refs p{color:var(--mute);font-size:15px}
+.refs b.n{color:var(--pers);font-weight:700}
+@media(max-width:900px){.refs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="slide" data-f="2" data-x=".4" data-c="hero" data-w="1">
+ <div class="full">
+  <p class="tag">Quem já usa</p>
+  <h2>Governos que confiam na SUSE</h2>
+  <div class="refs">
+   <div>
+    <h3>No setor público brasileiro</h3>
+    <article><h4>Tribunal de Contas da União</h4><p>SUSE Rancher Prime com suporte premium e especialista SUSE presencial, rodando aplicações com IA contra fraudes. <b class="n">Mais de 99%</b> de disponibilidade.</p></article>
+    <article><h4>Celepar, Paraná</h4><p>A empresa de tecnologia do governo do Paraná roda em SUSE Rancher Prime uma plataforma de biometria facial com IA que valida a identidade do cidadão para os órgãos do estado.</p></article>
+    <article><h4>Banco do Brasil</h4><p>Padrão SUSE Linux em cerca de 55 mil máquinas, incluindo caixas eletrônicos atualizados à distância em todo o país.</p></article>
+   </div>
+   <div>
+    <h3>Em políticas públicas pelo mundo</h3>
+    <article><h4>Agência Federal de Emprego, Alemanha</h4><p>Opera cerca de 5 mil sistemas com SUSE Linux para serviços ao cidadão e milhões de pagamentos por mês, com novos serviços em contêineres.</p></article>
+    <article><h4>DICTU, Ministério de Assuntos Econômicos, Holanda</h4><p>Mantém mais de 1.500 sistemas do governo. Com o SUSE Rancher Prime, estima custo <b class="n">25% menor</b> para desenvolver e publicar aplicações.</p></article>
+   </div>
+  </div>
+  <p class="src">Fontes: casos de sucesso publicados em suse.com e comunicados oficiais. Números informados pelos próprios clientes.</p>
+ </div>
+</section>
+
+<!-- 12 serviços -->
+<style>
+.svc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:24px}
+.svc h3{font-size:20px;color:var(--ink);margin:0 0 6px}
+.svc p{color:var(--mute);font-size:15px;margin-bottom:12px}
+.rt{margin-top:6px}
+.rt div{display:grid;grid-template-columns:78px minmax(0,1fr) 54px;align-items:center;gap:10px;font-size:14px;padding:4px 0}
+.rt i{display:block;height:14px;background:var(--line);border-radius:2px}
+.rt i b{display:block;height:100%;background:var(--jungle);border-radius:2px}
+.rt div.hi i b{background:var(--pers)}
+.rt em{font-style:normal;text-align:right;color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px 0 12px}
+.steps span{background:rgba(48,186,120,.2);border-top:2px solid var(--jungle);padding:8px 6px;font-size:13px;text-align:center}
+@media(max-width:900px){.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="slide" data-f="-1" data-x="0" data-c="hero" data-w="1">
+ <div class="full">
+  <p class="tag">Você não fica sozinho</p>
+  <h2>Suporte, consultoria e treinamento da própria SUSE</h2>
+  <p class="lede">Equipes de TI desses órgãos costumam ser pequenas e atender um território enorme. Os serviços SUSE cobrem do desenho do projeto à operação no dia a dia.</p>
+  <div class="svc">
+   <div>
+    <h3>Suporte 24×7 e Premium</h3>
+    <p>Suporte da fabricante 24 horas por dia. No Suporte Premium, um engenheiro SUSE nomeado conhece o ambiente do órgão.</p>
+    <p style="margin:0;font-size:13px">Tempo-alvo de resposta para incidente crítico</p>
+    <div class="rt" id="rt"></div>
+   </div>
+   <div>
+    <h3>Consultoria</h3>
+    <p>Especialistas SUSE desenham e implantam junto com a equipe do órgão.</p>
+    <div class="steps"><span>Descobrir</span><span>Desenhar</span><span>Implantar</span><span>Otimizar</span></div>
+    <p>Bons pontos de partida: avaliação de migração do VMware e avaliação de prontidão para contêineres.</p>
+   </div>
+   <div>
+    <h3>Treinamento</h3>
+    <p>Biblioteca de cursos online, turmas com instrutor e certificação oficial, para que a operação fique com a equipe da casa.</p>
+    <p>No Brasil, a Algar Telecom treinou sua equipe em Kubernetes e Rancher Prime para operar o ambiente com gente da casa.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 13 contratação -->
+<style>
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:26px 0 22px}
+.path div{border-top:3px solid var(--jungle);padding:10px 8px 0;font-size:14px;color:var(--mute)}
+.path b{display:block;color:var(--ink);font-size:16px;font-weight:600;margin-bottom:4px}
+.path div.k{border-color:var(--pers)}
+.buy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.buy h3{color:var(--ink);font-size:19px;margin:0 0 6px}
+.buy p{color:var(--mute);font-size:15px}
+@media(max-width:860px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}.buy{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="slide" data-f="-1" data-x=".2" data-c="hero" data-w="1">
+ <div class="full">
+  <p class="tag">Como contratar</p>
+  <h2>Um caminho de compra simples e previsível</h2>
+  <p class="lede">A SUSE é contratada por subscrição: o órgão paga pelo uso, com suporte e atualizações incluídos, e sem licença perpétua.</p>
+  <div class="path">
+   <div><b>Conhecer</b>Workshop e demonstração</div>
+   <div><b>Testar</b>Prova de conceito no ambiente do órgão</div>
+   <div><b>Planejar</b>ETP e termo de referência</div>
+   <div class="k"><b>Preço</b>Catálogo de TIC do MGI como referência</div>
+   <div><b>Contratar</b>Subscrição de até 5 anos</div>
+  </div>
+  <div class="buy">
+   <div><h3>Preço de referência pronto</h3><p>A SUSE está no Catálogo de Soluções de TIC com condições padronizadas da Secretaria de Governo Digital (IN SGD/ME 94/2022). Isso simplifica a pesquisa de preços e vale para órgãos federais, estados e municípios.</p></div>
+   <div><h3>Orçamento previsível</h3><p>A subscrição pode ser contratada como serviço contínuo, com vigência de até 5 anos (Lei 14.133/2021, art. 106), sem surpresas a cada renovação.</p></div>
+   <div><h3>Sem aprisionamento</h3><p>As soluções usam padrões abertos e rodam em qualquer servidor ou nuvem. Se um dia o órgão quiser mudar, os sistemas continuam funcionando.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 14 próximos passos -->
+<style>
+.next{counter-reset:n;margin-top:22px}
+.next li{padding:14px 0 14px 54px;font-size:18px}
+.next li::before{counter-increment:n;content:counter(n);width:36px;height:36px;top:12px;left:0;background:none;border:2px solid var(--jungle);display:grid;place-items:center;font-weight:700;color:var(--jungle);font-size:16px}
+.next li b{display:block}
+.next li span{color:var(--mute);font-size:15px}
+.contact{margin-top:28px;font-size:16px;color:var(--mute)}
+.contact b{color:var(--ink);font-size:20px;display:block}
+</style>
+<section class="slide" data-f="-1" data-x=".5" data-c="hero">
+ <div class="col">
+  <p class="tag">Próximos passos</p>
+  <h2>Como podemos começar</h2>
+  <ul class="next">
+   <li><b>Conversa de diagnóstico</b><span>Uma hora com a equipe de TI para mapear sistemas críticos, contratos que vão vencer e prioridades.</span></li>
+   <li><b>Demonstração técnica</b><span>As soluções funcionando, com os cenários escolhidos pelo órgão.</span></li>
+   <li><b>Prova de conceito</b><span>Um teste controlado no ambiente do órgão, com critérios de sucesso definidos juntos.</span></li>
+  </ul>
+  <div class="contact"><b>Lucas Araújo</b>Account Executive, setor público · SUSE Software Solutions Brasil</div>
+ </div>
+</section>
+
+</main>
+
+
+<style>
+#bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--line);z-index:5}
+#bar i{display:block;height:100%;width:0;background:var(--jungle);transition:width .4s}
+#nav{position:fixed;right:clamp(16px,3vw,40px);bottom:20px;display:flex;align-items:center;gap:8px;z-index:5}
+#nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(7,31,27,.85);font-size:20px;transition:border-color .2s}
+#nav button:hover{border-color:var(--jungle)}
+#count{font-size:14px;color:var(--mute);min-width:56px;text-align:center}
+#brand{position:fixed;right:clamp(16px,3vw,40px);top:16px;font-size:13px;color:var(--mute);z-index:5}
+@media(max-width:600px){#brand{display:none}}
+</style>
+<div id="brand">SUSE Software Solutions Brasil</div>
+<nav id="nav" aria-label="Navegação dos slides"><button id="prev" aria-label="Slide anterior">←</button><span id="count">1 / 17</span><button id="next" aria-label="Próximo slide">→</button></nav>
+
+<script>
+{
+const floors=[{"f": 0, "n": "Alicerce", "p": "SUSE Linux", "d": "O sistema operacional dos servidores, com suporte também para o Linux que já existe."}, {"f": 1, "n": "Estrutura", "p": "SUSE Virtualization e Storage", "d": "Máquinas virtuais e discos para os sistemas atuais, sem depender do VMware."}, {"f": 2, "n": "Andares novos", "p": "SUSE Rancher Prime", "d": "Onde rodam cadastros, portais e sistemas modernos, com gestão central."}, {"f": 3, "n": "Portaria", "p": "SUSE Security e Observability", "d": "Proteção dos dados e visão de tudo o que acontece."}, {"f": 4, "n": "Cobertura", "p": "SUSE AI", "d": "Inteligência artificial para monitoramento e atendimento."}, {"f": 5, "n": "Filiais", "p": "SUSE Edge", "d": "O mesmo padrão em unidades remotas, móveis e de campo."}];
+const cases=[{"f": 4, "tag": "Desafio 1 · Monitoramento", "q": "Temos imagens e dados demais e pouca capacidade de analisar.", "h": "Monitoramento ambiental com dados e IA", "s": "Imagens de satélite, sensores e alertas de desmatamento, queimadas e uso do solo crescem todo dia. Analisar tudo a tempo de agir exige processamento pesado e IA.", "e": ["Processamento com placas de vídeo compartilhadas entre vários sistemas", "Modelos de IA rodando no datacenter próprio", "Plataforma que cresce conforme o volume de dados", "Liberdade para escolher ferramentas e modelos abertos"], "g": "Alertas mais rápidos e decisões baseadas em dados.", "p": ["SUSE AI", "SUSE Rancher Prime"], "w": "Oficina para escolher um primeiro caso de uso de IA.", "pr": [["2 anos", "de operação da IA da Celepar em SUSE Rancher Prime, com apenas 2 ou 3 chamados de suporte"]], "src": "Caso Celepar, suse.com."}, {"f": 5, "tag": "Desafio 2 · Áreas remotas", "q": "Atendemos comunidades onde a internet quase não chega.", "h": "Atendimento onde a internet não chega", "s": "Aldeias, comunidades ribeirinhas, unidades móveis e postos no interior precisam registrar atendimentos e consultar cadastros. A conexão é ruim e não há técnico no local.", "e": ["Sistemas que funcionam desconectados e sincronizam depois", "Instalação e atualização à distância", "Roda em equipamentos pequenos e robustos", "Gestão central de todas as unidades"], "g": "Atendimento registrado na hora, mesmo sem conexão.", "p": ["SUSE Edge", "SUSE Rancher Prime"], "w": "Piloto em algumas unidades remotas.", "pr": [["23 mil", "caixas eletrônicos do Banco do Brasil com SUSE Linux, atualizados à distância"]], "src": "Caso Banco do Brasil, suse.com."}, {"f": 2, "tag": "Desafio 3 · Cadastros e benefícios", "q": "Precisamos pagar certo, rápido e sem fraude.", "h": "Cadastros e benefícios sem fila e sem fraude", "s": "Programas sociais e de fomento dependem de cadastros confiáveis e de pagamentos em dia. Sistemas antigos travam nos picos e dificultam o cruzamento de dados contra fraudes.", "e": ["Sistemas modernos que aguentam picos de acesso", "Cruzamento de dados com IA dentro do órgão", "Atualizações sem parar o atendimento", "Proteção de dados pessoais conforme a LGPD"], "g": "Benefício certo para a pessoa certa, no prazo.", "p": ["SUSE Rancher Prime", "SUSE AI"], "w": "Mapeamento dos sistemas de cadastro e pagamento.", "pr": [["IA", "contra fraudes em produção no TCU, sobre SUSE Rancher Prime"]], "src": "Caso Tribunal de Contas da União, suse.com."}, {"f": 0, "tag": "Desafio 4 · Fomento e convênios", "q": "Os órgãos de controle cobram rastreabilidade de tudo.", "h": "Sistemas de fomento estáveis e auditáveis", "s": "Fundos, convênios e operações de fomento envolvem dinheiro público e muita prestação de contas. Os servidores precisam estar atualizados e com evidência para auditoria.", "e": ["Um só console para atualizar todos os servidores Linux", "Relatórios de conformidade prontos para auditoria", "Suporte para o Linux já instalado, sem migração", "Sistemas novos em contêineres, com gestão central"], "g": "Prestação de contas mais simples e servidores sem brechas.", "p": ["SUSE Multi-Linux Manager", "SUSE Rancher Prime"], "w": "Inventário dos servidores e sistemas de fomento.", "pr": [["25%", "menos custo para desenvolver e publicar aplicações no DICTU, do governo da Holanda"]], "src": "Caso DICTU, suse.com."}, {"f": 1, "tag": "Desafio 5 · Virtualização", "q": "A renovação do VMware estourou o orçamento.", "h": "Sair do VMware sem trocar os servidores", "s": "Depois da compra da VMware pela Broadcom, o licenciamento passou a ser por pacotes e por núcleo, e muitas organizações relatam aumento forte na renovação. O dinheiro que vai para licença deixa de ir para a política pública.", "e": ["Virtualização pronta para os servidores que o órgão já tem", "Migração planejada das máquinas virtuais, com apoio de especialistas", "Processamento e disco no mesmo equipamento, mais simples de operar", "Subscrição com suporte, sem licença perpétua"], "g": "Custo previsível e a mesma infraestrutura preparada para os sistemas novos.", "p": ["SUSE Virtualization", "SUSE Storage"], "w": "Avaliação de migração do ambiente VMware atual.", "pr": [["35%", "menos custo de TI"], ["27%", "menos servidores físicos"]], "src": "IDC, The Business Value of SUSE Rancher Prime with Virtualization, 2024."}];
+const anchor=document.getElementById('cases-anchor');
+anchor.insertAdjacentHTML('beforebegin',cases.map(c=>`
+<section class="slide case" data-f="${c.f}" data-x="${c.f==5?0:.55}" data-c="${c.f==5?'edge':'f'}">
+ <div class="col w">
+  <p class="tag">${c.tag}</p>
+  <h2>${c.h}</h2>
+  <div class="grid">
+   <div>
+    <p class="lede">${c.s}</p>
+    <h3>Como a SUSE ajuda</h3>
+    <ul>${c.e.map(x=>`<li>${x}</li>`).join('')}</ul>
+   </div>
+   <div>
+    <p class="gain"><small>Resultado para o órgão</small>${c.g}</p>
+    <h3>Soluções SUSE</h3>
+    <div class="chips">${c.p.map(x=>`<span class="chip">${x}</span>`).join('')}</div>
+    <h3>Primeiro passo</h3>
+    <p class="who">${c.w}</p>
+    ${c.pr?`<div class="proof">${c.pr.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><p class="src">${c.src}</p>`:''}
+   </div>
+  </div>
+ </div>
+</section>`).join(''));
+
+document.getElementById('floors').innerHTML=floors.map(x=>`<button data-fl="${x.f}"><b>${x.n}</b><span><em>${x.p}</em>${x.d}</span></button>`).join('');
+document.getElementById('quotes').innerHTML=cases.map((c,i)=>`<button data-go="${i+4}"><q>${c.q}</q><small>${c.tag.split(' · ')[1]}</small></button>`).join('');
+const rt=[["Standard",120,"2 h"],["Priority",60,"60 min"],["Bronze",60,"60 min"],["Silver",60,"60 min"],["Gold",30,"30 min"],["Platinum",15,"15 min"]];
+document.getElementById('rt').innerHTML=rt.map(r=>`<div class="${r[1]<=30?'hi':''}"><span>${r[0]}</span><i><b style="width:${r[1]/120*100}%"></b></i><em>${r[2]}</em></div>`).join('');
+document.getElementById('labels').innerHTML=floors.map(x=>`<span data-lf="${x.f}">${x.n} · ${x.p}</span>`).join('');
+
+const slides=[...document.querySelectorAll('.slide')];
+const N=slides.length;let cur=-1;
+window.DECK={state:{f:-1,x:.5,c:'hero',w:false,lab:false},floors};
+function go(n){
+ n=Math.max(0,Math.min(N-1,n));if(n===cur)return;cur=n;
+ slides.forEach((s,i)=>s.classList.toggle('on',i===n));
+ const s=slides[n],st=window.DECK.state;
+ st.f=+s.dataset.f;st.x=+s.dataset.x;st.c=s.dataset.c;st.w=s.dataset.w==='1';st.lab=s.id==='predio';
+ document.body.classList.toggle('wide',st.w);
+ document.body.classList.toggle('lab',st.lab);
+ document.querySelectorAll('#floors button').forEach(b=>b.classList.remove('on'));
+ document.querySelector('#bar i').style.width=((n+1)/N*100)+'%';
+ document.getElementById('count').textContent=(n+1)+' / '+N;
+ s.scrollTop=0;
+ const h='slide-'+(n+1);if(location.hash!=='#'+h)location.hash=h;
+}
+function fromHash(){const m=/^#slide-(\d+)$/.exec(location.hash);go(m?+m[1]-1:0)}
+window.addEventListener('hashchange',fromHash);
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
+});
+let tx=null;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1));tx=null});
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go);return}
+ const f=e.target.closest('[data-fl]');
+ if(f){const v=+f.dataset.fl;const on=f.classList.contains('on');
+  document.querySelectorAll('#floors button').forEach(b=>b.classList.toggle('on',b===f&&!on));
+  window.DECK.state.f=on?-1:v;window.DECK.state.c=on?'std':(v==5?'edge':'f');}
+});
+fromHash();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+if(window.THREE){
+const T=THREE,S=window.DECK.state;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas=document.getElementById('gl');
+const R=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new T.Scene();
+scene.fog=new T.Fog(0x0C322C,22,48);
+const cam=new T.PerspectiveCamera(34,1,.1,200);
+scene.add(new T.HemisphereLight(0xcffff0,0x0a2a24,.85));
+const sun=new T.DirectionalLight(0xffffff,.75);sun.position.set(6,12,8);scene.add(sun);
+const root=new T.Group();scene.add(root);
+
+const PINE=new T.Color(0x174a40),JUNGLE=new T.Color(0x30BA78),MINT=0x90EBCD;
+const grid=new T.GridHelper(40,40,0x2f6d60,0x1a4a41);grid.position.y=-.32;grid.material.transparent=true;grid.material.opacity=.35;scene.add(grid);
+
+const layers=[];
+function mk(w,h,d,base){
+ const g=new T.Group();
+ const geo=new T.BoxGeometry(w,h,d);
+ const m=new T.Mesh(geo,new T.MeshStandardMaterial({color:PINE.clone(),roughness:.55,metalness:.15,transparent:true,opacity:.92}));
+ const e=new T.LineSegments(new T.EdgesGeometry(geo),new T.LineBasicMaterial({color:MINT,transparent:true,opacity:.7}));
+ g.add(m,e);root.add(g);
+ const L={g,base,mats:[m.material],lines:[e.material],main:m.material,v:1,h:0};layers.push(L);return L;
+}
+function addBox(L,geo,x,y,z,col){
+ const mat=new T.MeshStandardMaterial({color:col,roughness:.5,transparent:true,opacity:.95});
+ const o=new T.Mesh(geo,mat);o.position.set(x,y,z);L.g.add(o);L.mats.push(mat);
+ const e=new T.LineSegments(new T.EdgesGeometry(geo),new T.LineBasicMaterial({color:MINT,transparent:true,opacity:.5}));e.position.copy(o.position);L.g.add(e);L.lines.push(e.material);
+ return o;
+}
+// 0 Linux: alicerce
+const L0=mk(6.4,.55,6.4,0);
+const gh=new T.GridHelper(6.2,10,MINT,MINT);gh.position.y=.28;gh.material.transparent=true;gh.material.opacity=.25;L0.g.add(gh);L0.lines.push(gh.material);
+// 1 Virtualização: VMs
+const L1=mk(5.4,.4,5.4,1.05);
+const vm=new T.BoxGeometry(1.1,.55,1.1);
+for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)addBox(L1,vm,i*1.55,.48,j*1.55,0x1f5c50);
+// 2 Kubernetes: contêineres hexagonais
+const L2=mk(4.8,.36,4.8,2.05);
+const hex=new T.CylinderGeometry(.32,.32,.5,6);const pods=[];
+for(let i=0;i<4;i++)for(let j=0;j<4;j++)pods.push(addBox(L2,hex,-1.5+i,.43,-1.5+j,0x2a7a62));
+// 3 Segurança: anel em volta do prédio
+const L3={g:new T.Group(),base:0,mats:[],lines:[],v:1,h:0,ring:true};root.add(L3.g);layers.push(L3);
+const shell=new T.Mesh(new T.CylinderGeometry(4.9,4.9,4.6,64,1,true),new T.MeshBasicMaterial({color:0x30BA78,transparent:true,opacity:.05,side:T.DoubleSide,depthWrite:false}));
+shell.position.y=1.9;L3.g.add(shell);L3.shellMat=shell.material;
+const rings=[];
+[0,1.9,3.8].forEach((y,k)=>{const r=new T.Mesh(new T.TorusGeometry(4.9,.035,8,128),new T.MeshBasicMaterial({color:k==1?0xFE7C3F:MINT,transparent:true,opacity:.8}));r.rotation.x=Math.PI/2;r.position.y=y;L3.g.add(r);L3.lines.push(r.material);rings.push(r)});
+// 4 IA: cobertura
+const L4=mk(3.4,.32,3.4,3.0);
+const ico=new T.Mesh(new T.IcosahedronGeometry(.95,1),new T.MeshBasicMaterial({color:0x90EBCD,wireframe:true,transparent:true,opacity:.75}));ico.position.y=1.45;L4.g.add(ico);L4.lines.push(ico.material);
+const pts=[];for(let i=0;i<260;i++){const r=1.2+Math.random()*1.1,a=Math.random()*6.283,b=Math.acos(2*Math.random()-1);pts.push(r*Math.sin(b)*Math.cos(a),1.45+r*Math.cos(b)*.7,r*Math.sin(b)*Math.sin(a))}
+const pg=new T.BufferGeometry();pg.setAttribute('position',new T.Float32BufferAttribute(pts,3));
+const pm=new T.PointsMaterial({color:0x30BA78,size:.07,transparent:true,opacity:.9});const cloud=new T.Points(pg,pm);L4.g.add(cloud);L4.lines.push(pm);
+// 5 Edge: filiais
+const L5={g:new T.Group(),base:0,mats:[],lines:[],v:1,h:0,edge:true};root.add(L5.g);layers.push(L5);
+const nodes=[],pulses=[];const nb=new T.BoxGeometry(1,.35,1),nt=new T.BoxGeometry(.6,.3,.6);
+for(let k=0;k<10;k++){
+ const a=k/10*Math.PI*2,r=10+(k%2)*2.2,x=Math.cos(a)*r,z=Math.sin(a)*r;
+ [nb,nt].forEach((g,q)=>{const mat=new T.MeshStandardMaterial({color:q?0x2a7a62:0x174a40,transparent:true,opacity:.9});const o=new T.Mesh(g,mat);o.position.set(x,q?.34:0,z);L5.g.add(o);L5.mats.push(mat);
+  const e=new T.LineSegments(new T.EdgesGeometry(g),new T.LineBasicMaterial({color:MINT,transparent:true,opacity:.6}));e.position.copy(o.position);L5.g.add(e);L5.lines.push(e.material)});
+ const lg=new T.BufferGeometry().setFromPoints([new T.Vector3(0,0,0),new T.Vector3(x,0,z)]);
+ const lm=new T.LineBasicMaterial({color:0x30BA78,transparent:true,opacity:.35});L5.g.add(new T.Line(lg,lm));L5.lines.push(lm);
+ const pmat=new T.MeshBasicMaterial({color:0xFE7C3F,transparent:true,opacity:1});const p=new T.Mesh(new T.SphereGeometry(.12,10,10),pmat);L5.g.add(p);L5.lines.push(pmat);
+ pulses.push({p,x,z,t:Math.random()});
+}
+
+// estado animado
+const cPos=new T.Vector3(13,9,15),cTgt=new T.Vector3(0,1.8,0),wP=new T.Vector3(),wT=new T.Vector3();
+let shift=0,ex=.5,t0=performance.now();
+function layerY(i){const L=layers[i];return L.base+(L.ring||L.edge?0:ex*i*.7)}
+function goal(){
+ const f=S.f;
+ if(S.c==='edge'){wP.set(0,22,28);wT.set(0,0,0);return}
+ if(S.c==='f'&&f>=0&&f<=4){const y=f==3?1.9:layerY(f);const d=f==3?20:18;wP.set(d*.62,y+d*.5,d*.78);wT.set(0,y,0);return}
+ if(S.c==='std'){wP.set(12.5,8.5,14.5);wT.set(0,2.1,0);return}
+ wP.set(14,10,17);wT.set(0,2.2,0);
+}
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+
+const lab=[...document.querySelectorAll('#labels span')];const v3=new T.Vector3();
+function frame(now){
+ const dt=Math.min(.05,(now-t0)/1000);t0=now;const k=reduce?1:1-Math.pow(.02,dt);
+ ex+=(S.x-ex)*k;
+ layers.forEach((L,i)=>{
+  const tv=i===5?((S.c==='edge'||S.lab)?1:0):((S.f<0||S.f===i)?1:.18),th=S.f===i?1:0;
+  L.v+=(tv-L.v)*k;L.h+=(th-L.h)*k;
+  if(!L.ring&&!L.edge)L.g.position.y=layerY(i);
+  L.mats.forEach(m=>{m.opacity=.08+.84*L.v});
+  L.lines.forEach(m=>{m.opacity=.08+.75*L.v});
+  if(L.main){L.main.color.copy(PINE).lerp(JUNGLE,L.h*.6);L.main.emissive.copy(JUNGLE).multiplyScalar(L.h*.1)}
+  if(L.shellMat)L.shellMat.opacity=.02+.08*L.v+.08*L.h;
+ });
+ L5.g.visible=layers[5].v>.03;
+ goal();cPos.lerp(wP,k*.8);cTgt.lerp(wT,k*.8);
+ const wide=innerWidth>1000&&!S.w;const ts=wide?-innerWidth*(S.c==='f'||S.c==='edge'?.3:.24):0;shift+=(ts-shift)*k;
+ cam.setViewOffset(innerWidth,innerHeight,shift,0,innerWidth,innerHeight);
+ cam.position.copy(cPos);cam.lookAt(cTgt);
+ if(!reduce){
+  root.rotation.y+=dt*(S.c==='f'?.06:.12);
+  rings.forEach((r,i)=>{r.rotation.z+=dt*(i%2?-.4:.3)});
+  ico.rotation.y+=dt*.5;ico.rotation.x+=dt*.2;cloud.rotation.y-=dt*.15;
+  pods.forEach((p,i)=>{p.position.y=.43+Math.sin(now/600+i)*.06*(layers[2].h+.3)});
+  pulses.forEach(q=>{q.t=(q.t+dt*.35)%1;q.p.position.set(q.x*q.t,.05,q.z*q.t)});
+ }
+ if(S.lab){
+  const off=[200,170,150,215,120,215];
+  lab.forEach((el,i)=>{
+   const y=i===3?1.9+ex*1.2:i===5?-.3:layerY(i)+.1;
+   v3.set(0,y,0).project(cam);
+   el._x=Math.min((v3.x+1)/2*innerWidth+off[i],innerWidth-el.offsetWidth-30);el._y=(1-v3.y)/2*innerHeight;
+  });
+  const sorted=lab.slice().sort((a,b)=>a._y-b._y);let last=-99;
+  sorted.forEach(el=>{if(el._y<last+28)el._y=last+28;last=el._y;el.style.left=el._x+'px';el.style.top=el._y+'px'});
+  lab.forEach((el,i)=>{el.style.opacity=(S.f<0||S.f===i)?1:.3});
+ }else{lab.forEach(el=>{el.style.opacity=0})}
+ R.render(scene,cam);
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
